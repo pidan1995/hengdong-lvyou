@@ -1,0 +1,122 @@
+/* ==========================================================================
+   寻味衡东 · 湘南烟火气设计令牌（Design Tokens）
+   纯原生 CSS 自定义属性，零外部依赖，兼容 file:// 直接打开。
+   所有颜色、字体、间距、圆角、阴影、层级与动效均从此处取值。
+   ========================================================================== */
+
+:root {
+  /* ---------- 背景色：纸、暖、卡、暗 ---------- */
+  --bg-paper: #FAF5EE;
+  --bg-warm: #F2E7D8;
+  --bg-card: #FFFDF9;
+  --bg-dark: #261B17;
+
+  /* ---------- 主题色：黄贡椒朱红 / 贡椒金 / 山茶油琥珀 ---------- */
+  --brand-red: #C43B27;
+  --brand-red-deep: #962819;
+  --brand-gold: #D98A24;
+  --brand-amber-soft: #F9EAD3;
+
+  /* ---------- 平衡点缀：洣水青绿 ---------- */
+  --accent-jade: #356859;
+  --accent-jade-soft: #E6F0EC;
+  --accent-jade-deep: #274F43;
+
+  /* ---------- 墨色与边框 ---------- */
+  --ink-primary: #261B17;
+  --ink-secondary: #5E4B42;
+  --ink-muted: #8C776D;
+  --border-warm: rgba(94, 75, 66, 0.16);
+  --border-warm-strong: rgba(94, 75, 66, 0.3);
+
+  /* ---------- 深色底上的反白文字 ---------- */
+  --ink-on-dark: #F8F1E7;
+  --ink-on-dark-soft: rgba(248, 241, 231, 0.74);
+  --ink-on-dark-muted: rgba(248, 241, 231, 0.52);
+  --ink-on-brand: #FFFDF9;
+
+  /* ---------- 状态色（保持同一暖调体系） ---------- */
+  --success: #356859;
+  --success-soft: #E6F0EC;
+  --warning: #B26A12;
+  --warning-soft: #FBEED6;
+  --danger: #A32B1C;
+  --danger-soft: #F8E2DD;
+
+  /* ---------- 字体栈 ---------- */
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  /* ---------- 字号阶梯 ---------- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 2.4vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 4vw, 2.625rem);
+  --text-3xl: clamp(2.25rem, 5.4vw, 3.5rem);
+
+  /* ---------- 间距阶梯 ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------- 版心与栅格 ---------- */
+  --container-max: 1200px;
+  --container-pad: clamp(16px, 4vw, 32px);
+  --header-height: 68px;
+  --section-gap: clamp(52px, 8vw, 96px);
+
+  /* ---------- 圆角 ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* ---------- 暖调阴影 ---------- */
+  --shadow-sm: 0 2px 6px rgba(110, 62, 36, 0.08);
+  --shadow-md: 0 8px 24px rgba(110, 62, 36, 0.13);
+  --shadow-lg: 0 18px 48px rgba(80, 40, 22, 0.2);
+  --shadow-red: 0 8px 20px rgba(196, 59, 39, 0.28);
+  --shadow-gold: 0 8px 20px rgba(217, 138, 36, 0.26);
+
+  /* ---------- z-index 层级 ---------- */
+  --z-base: 1;
+  --z-back-to-top: 700;
+  --z-header: 800;
+  --z-mobile-nav-backdrop: 840;
+  --z-mobile-nav: 850;
+  --z-drawer-backdrop: 890;
+  --z-drawer: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* ---------- 过渡与动效 ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --duration-reveal: 640ms;
+  --transition-fast: var(--duration-fast) var(--ease-out);
+  --transition-base: var(--duration-base) var(--ease-out);
+  --transition-slow: var(--duration-slow) var(--ease-out);
+
+  /* ---------- 装饰性渐变 ---------- */
+  --gradient-brand: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-red-deep) 100%);
+  --gradient-gold: linear-gradient(135deg, #E8A03C 0%, var(--brand-gold) 55%, #C17516 100%);
+  --gradient-jade: linear-gradient(135deg, #427A68 0%, var(--accent-jade) 60%, var(--accent-jade-deep) 100%);
+  --gradient-dark: linear-gradient(135deg, #3B241B 0%, #261B17 58%, #42201A 100%);
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>锦绣景点 · 寻味衡东</title>
+  <meta name="description" content="衡东锦绣景点导览：罗荣桓故居暨纪念馆、洣水国家湿地公园、锡岩仙洞、四方山省级森林公园、吴集古镇、欧阳海烈士纪念碑、蓬源峰与印山文化旅游区，支持主题筛选、关键词搜索与行程单收藏。">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/attractions.css">
+</head>
+<body data-page="attractions">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero attraction-hero" aria-labelledby="attractions-hero-title">
+      <img class="page-hero__bg" src="assets/images/attractions/hero-attractions.jpg" alt="" aria-hidden="true" width="1344" height="756">
+      <div class="container page-hero__inner">
+        <span class="page-hero__eyebrow">锦绣衡东 · 8 处精选</span>
+        <h1 class="page-hero__title" id="attractions-hero-title">山水入画，红色入心</h1>
+        <p class="page-hero__subtitle">从洣水百里画廊到元帅故里，从青石古镇到竹海云峰，沿着一条路读懂湘南烟火小城衡东。</p>
+        <ol class="page-hero__breadcrumb">
+          <li><a href="index.html">首页</a></li>
+          <li aria-current="page">锦绣景点</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section attractions-section" id="attractions-list" aria-labelledby="attractions-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="seal-badge" aria-hidden="true">锦绣</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">ATTRACTIONS</span>
+            <h2 class="section-header__title" id="attractions-title">锦绣景点 <mark>八景</mark></h2>
+            <p class="section-header__desc">按主题筛选或搜索名称、位置、标签与简介，查看图文详情，把心动的景点一键加入行程单。</p>
+          </div>
+        </header>
+
+        <div class="attractions-explorer reveal">
+          <div class="filter-bar attractions-filter-bar">
+            <div class="filter-pills" role="group" aria-label="按景点主题筛选">
+              <button type="button" class="filter-pill is-active" data-filter="全部" aria-pressed="true">全部 <span class="filter-pill__count" data-filter-count="全部">8</span></button>
+              <button type="button" class="filter-pill" data-filter="红色足迹" aria-pressed="false">红色足迹 <span class="filter-pill__count" data-filter-count="红色足迹">2</span></button>
+              <button type="button" class="filter-pill" data-filter="自然山水" aria-pressed="false">自然山水 <span class="filter-pill__count" data-filter-count="自然山水">4</span></button>
+              <button type="button" class="filter-pill" data-filter="古镇人文" aria-pressed="false">古镇人文 <span class="filter-pill__count" data-filter-count="古镇人文">2</span></button>
+            </div>
+            <div class="search-box attractions-search">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+              <label class="sr-only" for="attractions-search-input">搜索景点</label>
+              <input type="search" id="attractions-search-input" placeholder="搜索景点名称、位置、标签或简介…" data-search-input autocomplete="off" spellcheck="false">
+              <button type="button" class="search-box__clear" data-search-clear aria-label="清除搜索关键词" hidden>&times;</button>
+            </div>
+          </div>
+
+          <div class="attractions-result-bar">
+            <p class="filter-summary" role="status" aria-live="polite">共 <strong data-result-count>8</strong> 处景点</p>
+            <p class="attractions-result-hint" data-filter-hint>当前展示全部主题，点击卡片可查看图文详情</p>
+          </div>
+
+          <div class="card-grid card-grid--3 attractions-grid" id="attractions-grid" data-attractions-grid></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight attractions-tips" aria-labelledby="attractions-tips-title">
+      <div class="container">
+        <div class="notice-bar notice-bar--jade attractions-notice reveal">
+          <div class="attractions-notice__text">
+            <h2 class="attractions-notice__title" id="attractions-tips-title">行前小贴士</h2>
+            <p>各景点门票与开放时间以景区现场公示为准；红色场馆建议提前预约，山区徒步请留意天气并结伴同行。</p>
+          </div>
+          <div class="attractions-notice__actions">
+            <a class="btn btn-jade btn-sm" href="cuisine.html">顺路寻味 · 衡东土菜</a>
+            <a class="btn btn-secondary btn-sm" href="guide.html">规划行程路线</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- 1. 公共底座：必须最先加载 -->
+  <script src="js/data/registry.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/layout.js"></script>
+
+  <!-- 2. 页面自身的数据文件 -->
+  <script src="js/data/attractions.js"></script>
+
+  <!-- 3. 页面自身的渲染/交互脚本 -->
+  <script src="js/attractions.js"></script>
+</body>
+</html>

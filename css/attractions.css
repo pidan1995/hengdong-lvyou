@@ -1,0 +1,350 @@
+/* ==========================================================================
+   寻味衡东 · 锦绣景点页面专属样式（attractions.html）
+   依赖：tokens.css、base.css、components.css
+   仅在此文件内编写页面级覆盖与新组件，不修改任何公共底座样式。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 页面横幅微调
+   -------------------------------------------------------------------------- */
+.page-attractions .page-hero__bg {
+  object-position: center 44%;
+}
+
+.page-attractions .attraction-hero .page-hero__title {
+  max-width: 18ch;
+}
+
+/* --------------------------------------------------------------------------
+   2. 筛选探索区
+   -------------------------------------------------------------------------- */
+.page-attractions .attractions-section {
+  padding-top: clamp(36px, 5vw, 64px);
+}
+
+.attractions-explorer {
+  padding: clamp(18px, 2.6vw, 28px);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 249, 0.94) 0%, rgba(249, 234, 211, 0.4) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.attractions-filter-bar {
+  margin-bottom: 14px;
+}
+
+.attractions-search {
+  flex: 0 1 340px;
+}
+
+/* 隐藏 WebKit 原生搜索清除按钮，统一使用页面清除按钮 */
+.attractions-search input[type="search"]::-webkit-search-cancel-button,
+.attractions-search input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.attractions-result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: clamp(16px, 2.2vw, 24px);
+}
+
+.attractions-result-bar .filter-summary {
+  margin-bottom: 0;
+}
+
+.attractions-result-hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   3. 景点卡片补充信息
+   -------------------------------------------------------------------------- */
+.spot-card .travel-card__body {
+  gap: 12px;
+}
+
+.spot-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--border-warm);
+  list-style: none;
+}
+
+.spot-card__fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  font-size: var(--text-xs);
+  line-height: 1.65;
+}
+
+.spot-card__fact svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--brand-gold);
+}
+
+.spot-card__fact-label {
+  flex-shrink: 0;
+  min-width: 2.6em;
+  color: var(--ink-muted);
+}
+
+.spot-card__fact-value {
+  min-width: 0;
+  color: var(--ink-primary);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.spot-card .travel-card__footer {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.spot-card .travel-card__meta {
+  flex: 1 1 auto;
+}
+
+.spot-card .travel-card__actions {
+  margin-left: auto;
+}
+
+.spot-card .travel-card__actions .btn {
+  padding-inline: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   4. 无结果空状态
+   -------------------------------------------------------------------------- */
+.page-attractions .attractions-grid .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-attractions .empty-state__icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  color: var(--brand-gold);
+}
+
+.page-attractions .empty-state__title {
+  margin-bottom: 0;
+}
+
+.page-attractions .empty-state__text {
+  max-width: 42ch;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.page-attractions .empty-state__query {
+  color: var(--brand-red-deep);
+  font-weight: 600;
+}
+
+.page-attractions .empty-state .btn {
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   5. 详情弹窗内的亮点与顺路土菜（弹窗挂在 body 上，借助 .page-attractions 作用域）
+   -------------------------------------------------------------------------- */
+.page-attractions .modal-content .attraction-detail__lead {
+  margin-bottom: 0.65em;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--ink-primary);
+}
+
+.page-attractions .modal-content .attraction-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.page-attractions .modal-content .attraction-highlights li {
+  position: relative;
+  margin-top: 0;
+  padding-left: 18px;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.page-attractions .modal-content .attraction-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--gradient-brand);
+  transform: rotate(45deg);
+}
+
+.page-attractions .modal-content .attraction-food__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-attractions .modal-content .attraction-food__item {
+  margin-top: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  background: var(--bg-warm);
+}
+
+.page-attractions .attraction-food__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.page-attractions .attraction-food__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.page-attractions .attraction-food__town {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border: 1px solid rgba(217, 138, 36, 0.26);
+  border-radius: var(--radius-pill);
+  background: var(--brand-amber-soft);
+  color: #8A4B10;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.page-attractions .attraction-food__note {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.page-attractions .attraction-modal__toggle {
+  min-width: 112px;
+}
+
+/* --------------------------------------------------------------------------
+   6. 行前小贴士
+   -------------------------------------------------------------------------- */
+.attractions-tips {
+  padding-top: 0;
+}
+
+.attractions-notice {
+  align-items: center;
+}
+
+.attractions-notice__text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.attractions-notice__title {
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: inherit;
+}
+
+.attractions-notice__text p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.75;
+}
+
+.attractions-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   7. 响应式适配
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .attractions-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .attractions-search {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .attractions-result-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .attractions-explorer {
+    padding: 16px 14px 18px;
+  }
+
+  .page-attractions .modal-content .attraction-highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .attractions-notice__actions {
+    width: 100%;
+  }
+
+  .attractions-notice__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .spot-card .travel-card__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅游攻略 · 寻味衡东</title>
+  <meta name="description" content="衡东旅游攻略：1~3 日精品路线、衡山西站与自驾交通指引、四季寻味日历，还能用「我的衡东行程单」实时管理景点与土菜，一键复制专属攻略。">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body data-page="guide">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- 内页横幅 -->
+    <section class="page-hero" aria-labelledby="guide-hero-title">
+      <img class="page-hero__bg" src="assets/images/guide/hero-guide.jpg" alt="" aria-hidden="true">
+      <div class="container page-hero__inner">
+        <span class="page-hero__eyebrow">旅游攻略 · TRAVEL GUIDE</span>
+        <h1 class="page-hero__title" id="guide-hero-title">衡东行囊 · 交通攻略与精品路线</h1>
+        <p class="page-hero__subtitle">从高铁落地到乡镇寻味，1 至 3 日精品路线、交通接驳与四季时令一页备齐，装进行囊就能出发。</p>
+        <ol class="page-hero__breadcrumb">
+          <li><a href="index.html">首页</a></li>
+          <li aria-current="page">旅游攻略</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 页内快捷导航 -->
+    <nav class="guide-quicknav" aria-label="本页内容导航">
+      <div class="container guide-quicknav__inner">
+        <a href="#my-trip">我的行程单</a>
+        <a href="#itineraries">精品路线</a>
+        <a href="#transport">交通指引</a>
+        <a href="#seasons">四季日历</a>
+        <a href="#tips">出行贴士</a>
+      </div>
+    </nav>
+
+    <!-- 我的衡东行程单 -->
+    <section class="section guide-trip" id="my-trip" aria-labelledby="guide-trip-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="seal-badge" aria-hidden="true">行囊</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">MY HENGDONG ITINERARY</span>
+            <h2 class="section-header__title" id="guide-trip-title">我的衡东行程单</h2>
+            <p class="section-header__desc">已选景点与想吃土菜在这里实时汇总，随时删减、清空或一键复制纯文本攻略，还能与顶部行程单抽屉同步。</p>
+          </div>
+        </header>
+
+        <div class="guide-trip__board reveal">
+          <div class="guide-trip__toolbar">
+            <div class="guide-trip__stats" aria-live="polite">
+              <span class="guide-trip__stat"><strong data-guide-count="attractions">0</strong> 处景点</span>
+              <span class="guide-trip__stat"><strong data-guide-count="dishes">0</strong> 道土菜</span>
+              <span class="guide-trip__total">共 <strong data-guide-count="total">0</strong> 项已装进行囊</span>
+            </div>
+            <div class="guide-trip__actions">
+              <button type="button" class="btn btn-primary btn-sm" data-guide-copy>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="10" height="11" rx="2"></rect>
+                  <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                </svg>
+                <span>复制纯文本攻略</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" data-guide-clear disabled>清空全部</button>
+            </div>
+          </div>
+
+          <div class="guide-trip__columns" data-guide-columns hidden>
+            <section class="guide-trip__panel" aria-labelledby="guide-trip-spots-title">
+              <header class="guide-trip__panel-head">
+                <h3 class="guide-trip__panel-title" id="guide-trip-spots-title">
+                  已选景点
+                  <span class="guide-trip__count" data-guide-count="attractions">0</span>
+                </h3>
+                <a class="text-link" href="attractions.html">去挑更多景点</a>
+              </header>
+              <ul class="guide-trip__list" data-guide-list="attractions"></ul>
+            </section>
+
+            <section class="guide-trip__panel guide-trip__panel--dishes" aria-labelledby="guide-trip-dishes-title">
+              <header class="guide-trip__panel-head">
+                <h3 class="guide-trip__panel-title" id="guide-trip-dishes-title">
+                  想吃土菜
+                  <span class="guide-trip__count" data-guide-count="dishes">0</span>
+                </h3>
+                <a class="text-link" href="cuisine.html">去挑更多土菜</a>
+              </header>
+              <ul class="guide-trip__list" data-guide-list="dishes"></ul>
+            </section>
+          </div>
+
+          <div class="guide-trip__empty" data-guide-empty>
+            <span class="guide-trip__empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 16V12a8 8 0 0 1 16 0v4"></path>
+                <path d="M9 16h30l-2 22a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4L9 16z"></path>
+                <path d="M18 24a6 6 0 0 0 12 0"></path>
+              </svg>
+            </span>
+            <h3 class="guide-trip__empty-title">行程单还空着，先来一趟 1 日精华游？</h3>
+            <p class="guide-trip__empty-text">把「罗荣桓故居 + 石湾脆肚 + 锡岩仙洞」一键装进行囊；也可以去锦绣景点与衡东土菜页面慢慢挑选，看到心动的就点「加入行程单」。</p>
+            <div class="guide-trip__empty-actions">
+              <button type="button" class="btn btn-primary" data-guide-quick-add>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path>
+                  <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"></path>
+                </svg>
+                <span>一键导入 1 日精华推荐</span>
+              </button>
+              <a class="btn btn-secondary" href="attractions.html">去逛锦绣景点</a>
+              <a class="btn btn-secondary" href="cuisine.html">去挑衡东土菜</a>
+            </div>
+            <p class="guide-trip__empty-hint">行程单保存在当前浏览器本地，刷新或关闭页面后仍会保留，并与顶部「我的行程单」抽屉实时同步。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精品路线 Tab 切换 -->
+    <section class="section guide-itineraries" id="itineraries" aria-labelledby="guide-routes-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="seal-badge seal-badge--gold" aria-hidden="true">路线</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">ITINERARIES</span>
+            <h2 class="section-header__title" id="guide-routes-title">精品路线 · 按天照着走</h2>
+            <p class="section-header__desc">1 日精华、2 日经典、3 日深度，把红色故里、洣水山水、乡镇土菜与非遗人文串成顺路行程，点一下即可把核心景点与土菜装进行程单。</p>
+          </div>
+        </header>
+
+        <div class="guide-route-tabs">
+          <div class="guide-route-tabs__list" role="tablist" aria-label="按行程天数切换精品路线" data-guide-route-tabs></div>
+          <div class="guide-route-tabs__panels" data-guide-route-panels></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 交通指引 -->
+    <section class="section section--warm guide-transport" id="transport" aria-labelledby="guide-transport-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="seal-badge seal-badge--jade" aria-hidden="true">交通</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">GETTING HERE</span>
+            <h2 class="section-header__title" id="guide-transport-title">交通指引 · 怎么来衡东最顺</h2>
+            <p class="section-header__desc">高铁优先选衡山西站，长途可看衡阳东站；乡镇景点与土菜老店比较分散，自驾或当地包车最省心。</p>
+          </div>
+        </header>
+
+        <div class="guide-transport-grid" data-guide-transport-grid></div>
+
+        <div class="notice-bar notice-bar--jade guide-transport__note reveal">
+          <span><strong>怎么选更顺？</strong> 高铁抵达衡山西站后包车或租车串联乡镇；不自驾也能玩，把每天车程控制在 1 小时左右，留足吃饭与闲逛的时间。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四季旅行与寻味日历 -->
+    <section class="section guide-seasons" id="seasons" aria-labelledby="guide-seasons-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="seal-badge" aria-hidden="true">时令</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">FOUR SEASONS</span>
+            <h2 class="section-header__title" id="guide-seasons-title">四季旅行与寻味日历</h2>
+            <p class="section-header__desc">春踏青、夏避暑、秋登高、冬围炉，跟着时令吃与玩，每次来衡东都有不一样的滋味。</p>
+          </div>
+        </header>
+
+        <div class="guide-seasons-grid" data-guide-seasons-grid></div>
+      </div>
+    </section>
+
+    <!-- 实用出行贴士 -->
+    <section class="section section--warm guide-tips" id="tips" aria-labelledby="guide-tips-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="seal-badge seal-badge--jade" aria-hidden="true">贴士</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">TRAVEL TIPS</span>
+            <h2 class="section-header__title" id="guide-tips-title">实用出行贴士</h2>
+            <p class="section-header__desc">吃辣、自驾、带伴手礼，三件小事提前心里有数，衡东之行更从容。</p>
+          </div>
+        </header>
+
+        <div class="guide-tips-grid">
+          <article class="guide-tip-card guide-tip-card--red reveal">
+            <span class="guide-tip-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13.5 3.5c3.6 2 5.5 5.2 5.5 8.9 0 4.2-3.1 7.1-7 7.1s-7-2.9-7-7.1c0-2.5 1-4.9 3-6.9.4 1.8 1.5 3 3 3.6-.3-2.2.4-4.1 2.5-5.6z"></path>
+                <path d="M12 21c-1.9-1.8-2.8-3.5-2.8-5.3 0-1.6 1-2.9 2.8-4.2 1.8 1.3 2.8 2.6 2.8 4.2 0 1.8-.9 3.5-2.8 5.3z"></path>
+              </svg>
+            </span>
+            <div class="guide-tip-card__body">
+              <h3 class="guide-tip-card__title">吃辣提醒</h3>
+              <p class="guide-tip-card__text">衡东土菜以鲜辣、香辣见长，黄贡椒后劲十足。点菜时先和老板说清楚「微辣 / 少辣 / 免辣」，石湾脆肚、新塘削骨肉等招牌菜也可以酌情减辣；肠胃敏感的话备好温水与主食。</p>
+            </div>
+          </article>
+
+          <article class="guide-tip-card guide-tip-card--jade reveal" style="--reveal-delay:80ms">
+            <span class="guide-tip-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 13l1.6-4.4A2 2 0 0 1 7.5 7.2h9a2 2 0 0 1 1.9 1.4L20 13"></path>
+                <path d="M3 13h18v4.2a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-1.2H6.2v1.2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13z"></path>
+                <circle cx="7.2" cy="14.8" r="0.9" fill="currentColor" stroke="none"></circle>
+                <circle cx="16.8" cy="14.8" r="0.9" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <div class="guide-tip-card__body">
+              <h3 class="guide-tip-card__title">乡镇自驾建议</h3>
+              <p class="guide-tip-card__text">石湾、新塘、荣桓镇、四方山等景点与土菜老店分散在各个乡镇，自驾或当地包车最省心。乡镇道路弯多路窄，赶集日与饭点停车紧张，建议错峰出发、提前加满油，并把每天车程控制在 1 小时左右。</p>
+            </div>
+          </article>
+
+          <article class="guide-tip-card guide-tip-card--gold reveal" style="--reveal-delay:160ms">
+            <span class="guide-tip-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="9" width="16" height="11" rx="2"></rect>
+                <path d="M3 9h18v-2a1 1 0 0 0-1-1h-8.2a2 2 0 0 0-1.4-.6H6a2 2 0 0 0-2 2V9z"></path>
+                <path d="M12 6v14M12 6c-1.4-2.4-4.8-2-4.8 0 0 1.2 1 1.6 2 1.6M12 6c1.4-2.4 4.8-2 4.8 0 0 1.2-1 1.6-2 1.6"></path>
+              </svg>
+            </span>
+            <div class="guide-tip-card__body">
+              <h3 class="guide-tip-card__title">伴手礼推荐</h3>
+              <p class="guide-tip-card__text">返程前带一罐正宗衡东黄贡椒或三樟剁椒、一瓶本地山茶油，再捎些草市豆腐干、红薯粉皮与土头碗半成品。真空包装更耐放，回家复刻一桌衡东土菜，把旅途的味道延长。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice-bar guide-tips__note reveal">
+          <span><strong>出发前小提醒：</strong> 景区开放时间、演出场次与班车时刻会随季节调整，请以官方当日公告及 12306 信息为准；山区天气多变，备好雨具与防滑鞋。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- 1. 公共底座：必须最先加载 -->
+  <script src="js/data/registry.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/layout.js"></script>
+
+  <!-- 2. 页面自身的数据文件 -->
+  <script src="js/data/guide.js"></script>
+
+  <!-- 3. 页面自身的渲染/交互脚本 -->
+  <script src="js/guide.js"></script>
+</body>
+</html>

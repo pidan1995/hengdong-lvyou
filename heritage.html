@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非遗人文 · 寻味衡东</title>
+  <meta name="description" content="走近衡东非遗民俗与人文历史：衡山影子戏、衡东土菜烹饪技艺、衡州花鼓戏与衡东民间剪纸，循着千年洣水读懂衡东文脉。">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/heritage.css">
+</head>
+<body data-page="heritage">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- 内页横幅 -->
+    <section class="page-hero heritage-hero" aria-labelledby="heritage-page-title">
+      <img class="page-hero__bg" src="assets/images/heritage/heritage-shadow.jpg" alt="" aria-hidden="true">
+      <div class="container page-hero__inner">
+        <span class="page-hero__eyebrow">非遗人文 · HERITAGE</span>
+        <h1 class="page-hero__title" id="heritage-page-title">洣水文脉 · 衡东非遗与人文史话</h1>
+        <p class="page-hero__subtitle">一盏影灯照见三百年悲欢，一勺茶油炒出湘南烟火，一声花鼓唱活乡音，一纸窗花剪下岁岁团圆。循着洣水，读一座小城的文化年轮。</p>
+        <ol class="page-hero__breadcrumb">
+          <li><a href="index.html">首页</a></li>
+          <li aria-current="page">非遗人文</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 非遗总览导语 -->
+    <section class="section section--tight heritage-intro" aria-label="衡东非遗与人文概览">
+      <div class="container">
+        <div class="heritage-intro__panel reveal">
+          <div class="heritage-intro__copy">
+            <span class="heritage-intro__eyebrow">一城文脉 · 四张名片</span>
+            <h2 class="heritage-intro__title">灯影、灶火、戏台与红纸，<br>都是衡东的乡愁</h2>
+            <p class="heritage-intro__text">洣水自南而来，绕过衡东的古镇与田野。这里既有千年古衡山的耕读文脉，也有 1966 年建县后生长的现代气象；影戏的锣鼓、灶台的椒香、戏台的水袖与窗棂上的红纸，共同写成一册仍在生长的衡东文化志。</p>
+          </div>
+          <div class="heritage-stats" aria-label="衡东非遗与历史概览数据">
+            <div class="heritage-stat">
+              <strong class="heritage-stat__value">4</strong>
+              <span class="heritage-stat__label">核心非遗代表作</span>
+            </div>
+            <div class="heritage-stat">
+              <strong class="heritage-stat__value">300<span class="heritage-stat__plus">+</span></strong>
+              <span class="heritage-stat__label">年影子戏传承</span>
+            </div>
+            <div class="heritage-stat">
+              <strong class="heritage-stat__value">1966</strong>
+              <span class="heritage-stat__label">年析置衡东县</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 非遗技艺展陈 -->
+    <section class="section heritage-exhibit" id="heritage-exhibit" aria-labelledby="heritage-exhibit-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="seal-badge" aria-hidden="true">非遗</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">INTANGIBLE HERITAGE</span>
+            <h2 class="section-header__title" id="heritage-exhibit-title">非遗技艺 <mark>活态展陈</mark></h2>
+            <p class="section-header__desc">从国际舞台到乡间灶台，四项代表性非遗串起衡东人的精神手艺与生活滋味。点开每一块展板，看看它如何传至今天。</p>
+          </div>
+        </header>
+
+        <div class="filter-bar heritage-filter-bar reveal">
+          <div class="filter-pills" role="group" aria-label="按非遗类别筛选">
+            <button type="button" class="filter-pill is-active" data-heritage-filter="all" aria-pressed="true">全部 <span class="filter-pill__count" data-filter-count="all">4</span></button>
+            <button type="button" class="filter-pill" data-heritage-filter="传统戏剧" aria-pressed="false">传统戏剧 <span class="filter-pill__count" data-filter-count="传统戏剧">2</span></button>
+            <button type="button" class="filter-pill" data-heritage-filter="传统技艺" aria-pressed="false">传统技艺 <span class="filter-pill__count" data-filter-count="传统技艺">1</span></button>
+            <button type="button" class="filter-pill" data-heritage-filter="传统美术" aria-pressed="false">传统美术 <span class="filter-pill__count" data-filter-count="传统美术">1</span></button>
+          </div>
+          <p class="filter-summary heritage-count" role="status" aria-live="polite">正在展示 <strong data-heritage-count>4</strong> 项衡东非遗</p>
+        </div>
+
+        <div class="heritage-gallery" data-heritage-gallery></div>
+        <noscript>
+          <p class="notice-bar">开启 JavaScript 后，即可浏览四项衡东非遗展板与详情。</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 衡东简史时间轴 -->
+    <section class="section history-section" id="history" aria-labelledby="history-title">
+      <div class="container">
+        <header class="section-header section-header--center reveal">
+          <span class="seal-badge seal-badge--gold" aria-hidden="true">简史</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">HISTORY OF HENGDONG</span>
+            <h2 class="section-header__title" id="history-title">衡东简史 · <mark>千年洣水</mark>时间轴</h2>
+            <p class="section-header__desc">从秦汉古邑的舟楫商埠，到 1966 年析置建县，再到今日的红色、生态与美食融合之路，四个文化坐标标记衡东来处。</p>
+          </div>
+        </header>
+
+        <ol class="history-timeline" data-history-timeline aria-label="衡东历史沿革时间轴"></ol>
+      </div>
+    </section>
+
+    <!-- 民俗风物小贴士 -->
+    <section class="section folklore-section" id="folklore" aria-labelledby="folklore-title">
+      <div class="container">
+        <header class="section-header section-header--center reveal">
+          <span class="seal-badge seal-badge--jade" aria-hidden="true">风物</span>
+          <div class="section-header__main">
+            <span class="section-header__eyebrow">LOCAL CUSTOMS &amp; SEASONS</span>
+            <h2 class="section-header__title" id="folklore-title">民俗风物 <mark>小贴士</mark></h2>
+            <p class="section-header__desc">跟着时令走进衡东的日常：年宴、戏台、晒秋，三件小事读懂湘南烟火气。</p>
+          </div>
+        </header>
+
+        <div class="folklore-grid">
+          <article class="folklore-card folklore-card--feast reveal">
+            <div class="folklore-card__top">
+              <span class="folklore-card__seal" aria-hidden="true">岁首</span>
+              <span class="folklore-card__time">春节 · 腊月正月</span>
+            </div>
+            <h3 class="folklore-card__title">春节土头碗家宴</h3>
+            <p class="folklore-card__desc">衡东人的年宴少不了「土头碗」：肉丸、蛋卷、肚片、木耳等食材层层码入大碗，蒸得热气腾腾，一勺舀下去都是团圆滋味。除夕围炉，一碗下肚，才算真正到家。</p>
+            <p class="folklore-card__tip"><strong>小贴士</strong>年宴上不妨先听长辈讲讲碗里每一层的吉祥寓意，再动筷尝尝时间的味道。</p>
+          </article>
+
+          <article class="folklore-card folklore-card--opera reveal" style="--reveal-delay: 90ms">
+            <div class="folklore-card__top">
+              <span class="folklore-card__seal" aria-hidden="true">戏台</span>
+              <span class="folklore-card__time">节庆 · 农闲喜事</span>
+            </div>
+            <h3 class="folklore-card__title">乡村花鼓戏台</h3>
+            <p class="folklore-card__desc">逢年过节、婚寿喜事，村口戏台锣鼓一响，衡州花鼓戏便开唱。小生、小旦、小丑载歌载舞，乡音俚语逗得台下笑声不断，是湘南乡村最热闹的夜晚。</p>
+            <p class="folklore-card__tip"><strong>小贴士</strong>开锣多在傍晚，提前向本地人打听场次，带上小板凳去台下坐坐，才算不虚此行。</p>
+          </article>
+
+          <article class="folklore-card folklore-card--harvest reveal" style="--reveal-delay: 180ms">
+            <div class="folklore-card__top">
+              <span class="folklore-card__seal" aria-hidden="true">秋收</span>
+              <span class="folklore-card__time">秋风起 · 晒秋时</span>
+            </div>
+            <h3 class="folklore-card__title">晒黄贡椒与榨新茶油</h3>
+            <p class="folklore-card__desc">秋风起时，农家晒坪铺满金红黄贡椒，空气里都是清冽椒香；油茶籽采收后晾晒去壳，古法榨出新茶油。椒香与油香，正是衡东土菜最踏实的底气。</p>
+            <p class="folklore-card__tip"><strong>小贴士</strong>秋日进村，留意晒坪与油坊；带一小瓶新茶油、一包干黄贡椒回家，就把衡东的秋天带上了餐桌。</p>
+          </article>
+        </div>
+
+        <div class="folklore-closing reveal">
+          <p class="folklore-closing__quote">“非遗不在展柜里，它在年宴的蒸汽里、在戏台的锣鼓里、在晒坪的椒香里。”</p>
+          <p class="folklore-closing__meta">寻味衡东 · 非遗人文</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- 1. 公共底座：必须最先加载 -->
+  <script src="js/data/registry.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/layout.js"></script>
+
+  <!-- 2. 页面自身的数据文件 -->
+  <script src="js/data/heritage.js"></script>
+
+  <!-- 3. 页面自身的渲染与交互脚本 -->
+  <script src="js/heritage.js"></script>
+</body>
+</html>

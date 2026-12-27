@@ -1,0 +1,976 @@
+/* 衡东旅游首页专属样式：湖湘山水人文风 */
+
+/* ==========================================================================
+   1. 沉浸式山水主视觉
+   ========================================================================== */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(580px, 78vh, 760px);
+  padding-block: clamp(4rem, 8vw, 6rem) clamp(5rem, 10vw, 7.5rem);
+  overflow: hidden;
+  background-color: var(--color-primary-dark);
+  color: var(--color-inverse);
+}
+
+.home-hero__backdrop,
+.home-hero__media,
+.home-hero__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.home-hero__backdrop {
+  z-index: 0;
+  background: linear-gradient(150deg, #122B27 0%, var(--color-primary-dark) 46%, #2F665C 100%);
+}
+
+.home-hero__landscape {
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero__media {
+  z-index: 1;
+}
+
+.home-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.home-hero__image.is-missing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.home-hero__scrim {
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(14, 30, 27, 0.9) 0%, rgba(14, 30, 27, 0.66) 44%, rgba(14, 30, 27, 0.24) 78%, rgba(14, 30, 27, 0.36) 100%),
+    linear-gradient(180deg, rgba(14, 30, 27, 0.24) 0%, rgba(14, 30, 27, 0) 32%, rgba(14, 30, 27, 0.42) 100%);
+  pointer-events: none;
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.home-hero__content {
+  max-width: 680px;
+}
+
+.home-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+  color: var(--color-gold-on-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+}
+
+.home-hero__kicker::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  flex: 0 0 auto;
+  background-color: currentColor;
+}
+
+.home-hero__title {
+  color: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.55rem + 4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(10, 22, 20, 0.35);
+}
+
+.home-hero__subtitle {
+  max-width: 36em;
+  margin-top: 1.5rem;
+  color: rgba(247, 244, 238, 0.86);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.12rem);
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.4rem;
+}
+
+.home-hero__btn {
+  min-height: 50px;
+  padding-inline: 1.75rem;
+}
+
+.btn--hero-ghost {
+  border-color: rgba(247, 244, 238, 0.5);
+  background-color: rgba(247, 244, 238, 0.06);
+  color: var(--color-surface);
+}
+
+.btn--hero-ghost:hover {
+  border-color: var(--color-surface);
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+
+.home-hero__aside {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding-right: 0.5rem;
+  color: rgba(247, 244, 238, 0.72);
+}
+
+.home-hero__aside-line {
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(180deg, rgba(247, 244, 238, 0), rgba(247, 244, 238, 0.55));
+}
+
+.home-hero__aside-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.home-hero__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 56px;
+  writing-mode: vertical-rl;
+  border: 1px solid rgba(255, 253, 249, 0.28);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-accent-seal);
+  color: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  box-shadow: inset 0 0 0 2px rgba(255, 253, 249, 0.12), 0 8px 18px rgba(16, 28, 25, 0.24);
+}
+
+/* ==========================================================================
+   2. 衡东四象主题导览
+   ========================================================================== */
+.home-themes {
+  background-color: var(--color-bg-paper);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.theme-card {
+  --theme-accent: var(--color-primary);
+  --theme-soft: var(--color-primary-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: clamp(1.4rem, 2.2vw, 1.85rem);
+  overflow: hidden;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  color: var(--color-ink);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.theme-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background-color: var(--theme-accent);
+  opacity: 0.9;
+}
+
+.theme-card--red {
+  --theme-accent: var(--color-accent-seal);
+  --theme-soft: var(--color-badge-red-bg);
+}
+
+.theme-card--nature {
+  --theme-accent: var(--color-primary);
+  --theme-soft: var(--color-badge-nature-bg);
+}
+
+.theme-card--wetland {
+  --theme-accent: var(--color-badge-wetland-text);
+  --theme-soft: var(--color-badge-wetland-bg);
+}
+
+.theme-card--heritage {
+  --theme-accent: var(--color-accent-gold);
+  --theme-soft: var(--color-badge-heritage-bg);
+}
+
+.theme-card__mark {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.85rem;
+  z-index: 0;
+  color: var(--theme-soft);
+  font-family: var(--font-serif);
+  font-size: 4.6rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform var(--transition-base);
+}
+
+.theme-card__badge {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-bottom: 1.6rem;
+}
+
+.theme-card__title {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.65rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  transition: color var(--transition-base);
+}
+
+.theme-card__subtitle {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  margin-bottom: 1.4rem;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.theme-card__cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  color: var(--theme-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.theme-card__cta .icon {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--transition-base);
+}
+
+.theme-card:hover,
+.theme-card:focus-visible {
+  border-color: var(--color-primary-line);
+  box-shadow: var(--shadow-md);
+  color: var(--color-ink);
+  transform: translateY(-6px);
+}
+
+.theme-card:hover .theme-card__mark,
+.theme-card:focus-visible .theme-card__mark {
+  transform: scale(1.06);
+}
+
+.theme-card:hover .theme-card__title,
+.theme-card:focus-visible .theme-card__title {
+  color: var(--theme-accent);
+}
+
+.theme-card:hover .theme-card__cta .icon,
+.theme-card:focus-visible .theme-card__cta .icon {
+  transform: translateX(4px);
+}
+
+.theme-card:nth-child(2) {
+  --reveal-delay: 80ms;
+}
+
+.theme-card:nth-child(3) {
+  --reveal-delay: 160ms;
+}
+
+.theme-card:nth-child(4) {
+  --reveal-delay: 240ms;
+}
+
+/* ==========================================================================
+   3. 精选景点画廊
+   ========================================================================== */
+.home-featured .section-header--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  max-width: none;
+}
+
+.home-featured__heading {
+  max-width: 680px;
+}
+
+.home-featured__more {
+  flex: 0 0 auto;
+  margin-bottom: 0.25rem;
+}
+
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 1.85rem);
+}
+
+.spot-grid .spot-card:nth-child(2) {
+  --reveal-delay: 90ms;
+}
+
+.spot-grid .spot-card:nth-child(3) {
+  --reveal-delay: 140ms;
+}
+
+.spot-grid .spot-card:nth-child(4) {
+  --reveal-delay: 200ms;
+}
+
+.spot-card__image.is-missing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.spot-card[data-category="red"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.22), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #7E2A1F 0%, var(--color-accent-seal) 48%, #D98A63 100%);
+}
+
+.spot-card[data-category="nature"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.2), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, var(--color-primary-dark) 0%, var(--color-primary) 52%, #6E9A84 100%);
+}
+
+.spot-card[data-category="wetland"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.22), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #244F5A 0%, var(--color-badge-wetland-text) 52%, #8FB6B4 100%);
+}
+
+.spot-card[data-category="heritage"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.24), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #8A5118 0%, var(--color-accent-gold) 55%, #E4AC70 100%);
+}
+
+/* ==========================================================================
+   4. 舌尖衡东
+   ========================================================================== */
+.home-cuisine {
+  border-block: 1px solid var(--color-border-soft);
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(201, 122, 43, 0.09), rgba(201, 122, 43, 0) 55%),
+    linear-gradient(180deg, var(--color-bg-paper) 0%, #F3ECDD 100%);
+}
+
+.home-cuisine__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.home-cuisine__figure {
+  margin: 0;
+}
+
+.home-cuisine__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-gold-line);
+  border-radius: var(--radius-xl);
+  background-color: #B86A2E;
+  background-image:
+    radial-gradient(circle at 78% 20%, rgba(255, 244, 224, 0.4), rgba(255, 244, 224, 0) 46%),
+    radial-gradient(circle at 18% 82%, rgba(120, 44, 20, 0.35), rgba(120, 44, 20, 0) 52%),
+    linear-gradient(150deg, #9E3F22 0%, var(--color-accent-gold) 52%, #E4AC70 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.home-cuisine__image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.home-cuisine__image.is-missing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.home-cuisine__stamp {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(255, 253, 249, 0.5);
+  border-radius: var(--radius-sm);
+  background-color: rgba(184, 59, 42, 0.9);
+  color: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.18), 0 6px 16px rgba(16, 28, 25, 0.2);
+}
+
+.home-cuisine__caption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.home-cuisine__caption::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  flex: 0 0 auto;
+  background-color: var(--color-accent-gold);
+}
+
+.home-cuisine__header {
+  margin-bottom: 1.75rem;
+}
+
+.cuisine-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cuisine-pillar {
+  padding: 1.15rem 1.1rem;
+  border: 1px solid var(--color-gold-line);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 253, 249, 0.78);
+  box-shadow: var(--shadow-xs);
+}
+
+.cuisine-pillar__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--color-gold-soft);
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cuisine-pillar__name {
+  margin-bottom: 0.35rem;
+  color: var(--color-ink);
+  font-size: 1.08rem;
+}
+
+.cuisine-pillar__note {
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.cuisine-dishes__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  color: var(--color-ink);
+  font-size: 1.2rem;
+}
+
+.cuisine-dishes__heading::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.cuisine-dishes__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cuisine-dish {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.cuisine-dish:hover {
+  border-color: var(--color-gold-line);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.cuisine-dish__num {
+  flex: 0 0 auto;
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.cuisine-dish__name {
+  margin-bottom: 0.3rem;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+}
+
+.cuisine-dish__note {
+  color: var(--color-ink-muted);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.cuisine-dish:nth-child(2) {
+  --reveal-delay: 70ms;
+}
+
+.cuisine-dish:nth-child(3) {
+  --reveal-delay: 140ms;
+}
+
+.cuisine-dish:nth-child(4) {
+  --reveal-delay: 210ms;
+}
+
+/* ==========================================================================
+   5. 红绿交融两日游速览
+   ========================================================================== */
+.itinerary {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.itinerary__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.itinerary-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.55rem 1.35rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.itinerary-tab:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.itinerary-tab[aria-selected="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: 0 6px 16px rgba(43, 91, 83, 0.24);
+}
+
+.itinerary-tab:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 2px;
+}
+
+.itinerary-tab__label {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+.itinerary-tab__sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  opacity: 0.78;
+}
+
+.itinerary-panel {
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.itinerary-panel[hidden] {
+  display: none;
+}
+
+.itinerary-panel:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 3px;
+}
+
+.itinerary-panel:not([hidden]) {
+  animation: itinerary-panel-in 380ms var(--ease-out) both;
+}
+
+@keyframes itinerary-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.itinerary-panel__head {
+  display: grid;
+  gap: 0.6rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.itinerary-panel__day {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-accent-gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.itinerary-panel__day::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.itinerary-panel__title {
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+}
+
+.itinerary-panel__summary {
+  max-width: 60ch;
+  color: var(--color-ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.itinerary-steps {
+  display: grid;
+}
+
+.itinerary-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-bottom: 1.75rem;
+}
+
+.itinerary-step:last-child {
+  padding-bottom: 0;
+}
+
+.itinerary-step::before {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  bottom: -0.25rem;
+  left: 4px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--color-gold-line), var(--color-border-soft));
+}
+
+.itinerary-step:last-child::before {
+  display: none;
+}
+
+.itinerary-step__time {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-top: 0.1rem;
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.itinerary-step__dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: var(--color-accent-gold);
+  box-shadow: 0 0 0 4px var(--color-gold-soft);
+}
+
+.itinerary-step__title {
+  margin-bottom: 0.35rem;
+  color: var(--color-ink);
+  font-size: 1.1rem;
+}
+
+.itinerary-step__desc {
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.itinerary-step__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-primary-line);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.itinerary-step__link .icon {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition-base);
+}
+
+.itinerary-step__link:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.itinerary-step__link:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   6. 响应式适配
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .home-hero__aside {
+    display: none;
+  }
+
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-cuisine__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .home-cuisine__figure {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: 0;
+    padding-block: clamp(3.25rem, 12vw, 4.5rem) clamp(3.5rem, 13vw, 5rem);
+  }
+
+  .home-hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(14, 30, 27, 0.78) 0%, rgba(14, 30, 27, 0.62) 48%, rgba(14, 30, 27, 0.76) 100%);
+  }
+
+  .home-hero__title {
+    font-size: clamp(2.15rem, 1.35rem + 4.6vw, 2.9rem);
+  }
+
+  .home-hero__subtitle {
+    margin-top: 1.2rem;
+    line-height: 1.85;
+  }
+
+  .home-hero__actions {
+    margin-top: 2rem;
+  }
+
+  .theme-grid,
+  .spot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-card {
+    min-height: 0;
+  }
+
+  .home-featured .section-header--split {
+    align-items: flex-start;
+  }
+
+  .home-featured__more {
+    margin-bottom: 0;
+  }
+
+  .cuisine-pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cuisine-dishes__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .itinerary__tabs {
+    width: 100%;
+  }
+
+  .itinerary-tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+
+  .itinerary-step {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .itinerary-step__time {
+    font-size: 0.95rem;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero__btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   7. 减少动态效果偏好
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .theme-card:hover,
+  .theme-card:focus-visible,
+  .cuisine-dish:hover {
+    transform: none;
+  }
+
+  .theme-card:hover .theme-card__mark,
+  .theme-card:focus-visible .theme-card__mark,
+  .theme-card:hover .theme-card__cta .icon,
+  .theme-card:focus-visible .theme-card__cta .icon,
+  .itinerary-step__link:hover .icon {
+    transform: none;
+  }
+
+  .itinerary-panel:not([hidden]) {
+    animation: none;
+  }
+}

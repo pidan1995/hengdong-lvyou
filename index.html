@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山水衡东 · 衡东旅游文化指南</title>
+  <meta name="description" content="衡东旅游文化指南：走进罗荣桓故居、锡岩仙洞、洣水国家湿地公园与吴集古镇，品味中国土菜名县的茶油、米烧酒与三樟黄贡椒。">
+  <meta name="theme-color" content="#2B5B53">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <noscript>
+    <div class="noscript-banner">当前浏览器未启用 JavaScript，首页部分内容与行程切换无法正常展示，建议启用后重新浏览。</div>
+  </noscript>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="home-hero" id="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero__backdrop" aria-hidden="true">
+        <svg class="home-hero__landscape" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <defs>
+            <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14312C"/>
+              <stop offset="0.52" stop-color="#1F443E"/>
+              <stop offset="1" stop-color="#2B5B53"/>
+            </linearGradient>
+            <linearGradient id="hero-mist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F7F4EE" stop-opacity="0"/>
+              <stop offset="0.55" stop-color="#F7F4EE" stop-opacity="0.16"/>
+              <stop offset="1" stop-color="#F7F4EE" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hero-river" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#C97A2B" stop-opacity="0.18"/>
+              <stop offset="0.5" stop-color="#E4AC70" stop-opacity="0.42"/>
+              <stop offset="1" stop-color="#C97A2B" stop-opacity="0.16"/>
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="720" fill="url(#hero-sky)"/>
+          <circle cx="1080" cy="176" r="86" fill="#E4AC70" opacity="0.1"/>
+          <circle cx="1080" cy="176" r="52" fill="#E4AC70" opacity="0.2"/>
+          <path d="M0 452 L150 352 L292 420 L462 268 L628 398 L806 304 L976 418 L1138 330 L1288 404 L1440 336 L1440 720 L0 720 Z" fill="#173B35" opacity="0.9"/>
+          <path d="M0 512 L186 432 L368 498 L562 386 L756 506 L944 418 L1122 506 L1302 438 L1440 496 L1440 720 L0 720 Z" fill="#1B443D"/>
+          <rect y="352" width="1440" height="250" fill="url(#hero-mist)"/>
+          <path d="M0 590 L224 528 L436 588 L654 508 L882 598 L1084 538 L1264 596 L1440 548 L1440 720 L0 720 Z" fill="#15332E"/>
+          <path d="M0 648 C240 618 424 666 720 646 C982 628 1184 664 1440 638 L1440 720 L0 720 Z" fill="url(#hero-river)"/>
+          <path d="M188 672 C392 660 566 684 768 672" fill="none" stroke="#F7F4EE" stroke-opacity="0.18" stroke-width="1.5"/>
+          <path d="M828 694 C990 684 1168 700 1326 688" fill="none" stroke="#F7F4EE" stroke-opacity="0.13" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="home-hero__media" id="hero-media"></div>
+      <div class="home-hero__scrim" aria-hidden="true"></div>
+      <div class="container home-hero__inner">
+        <div class="home-hero__content" id="hero-content"></div>
+        <aside class="home-hero__aside" aria-hidden="true">
+          <span class="home-hero__aside-line"></span>
+          <span class="home-hero__aside-text">洣水汤汤 · 文脉绵长</span>
+          <span class="home-hero__seal">衡东</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section home-themes" id="home-themes" aria-labelledby="themes-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <p class="section-kicker">衡东四象</p>
+          <h2 class="section-title" id="themes-title">四种心境，读懂衡东</h2>
+          <p class="section-subtitle">红色人文、自然奇观、生态湿地与古镇人文，四条线索串起衡东的山水与岁月。</p>
+        </div>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tinted home-featured" id="home-featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div class="home-featured__heading">
+            <p class="section-kicker">精选景点</p>
+            <h2 class="section-title" id="featured-title">四处必访的衡东地标</h2>
+            <p class="section-subtitle">从元帅故里到千年溶洞，从洣水湿地到麻石老街，每一处都值得放慢脚步。</p>
+          </div>
+          <a class="btn btn--outline home-featured__more" href="attractions.html">查看全部六处景点<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="spot-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section home-cuisine" id="home-cuisine" aria-labelledby="cuisine-title">
+      <div class="container home-cuisine__layout">
+        <figure class="home-cuisine__figure" id="cuisine-figure"></figure>
+        <div class="home-cuisine__content">
+          <div class="section-header home-cuisine__header reveal">
+            <p class="section-kicker">舌尖衡东</p>
+            <h2 class="section-title" id="cuisine-title">中国土菜名县</h2>
+            <p class="section-subtitle">一勺茶油、一杯米烧酒、一把三樟黄贡椒，撑起衡东土菜的鲜辣醇香；四道必尝名菜，是走进衡东烟火气最直接的入口。</p>
+          </div>
+          <ul class="cuisine-pillars" id="cuisine-pillars"></ul>
+          <div class="cuisine-dishes" id="cuisine-dishes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted home-itinerary" id="home-itinerary" aria-labelledby="itinerary-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <p class="section-kicker">两日行程</p>
+          <h2 class="section-title" id="itinerary-title">红绿交融，两日漫游衡东</h2>
+          <p class="section-subtitle">第一天循红色荣桓与洞天奇观，第二天入竹海古镇，读红色金融初心。</p>
+        </div>
+        <div class="itinerary" id="itinerary">
+          <div class="itinerary__tabs" role="tablist" aria-label="两日游行程切换" id="itinerary-tablist"></div>
+          <div class="itinerary__panels" id="itinerary-panels"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="js/data/attractions.js"></script>
+  <script defer src="js/data/home-content.js"></script>
+  <script defer src="js/common/utils.js"></script>
+  <script defer src="js/common/layout.js"></script>
+  <script defer src="js/pages/home.js"></script>
+</body>
+</html>

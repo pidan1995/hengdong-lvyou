@@ -1,0 +1,738 @@
+/* 衡东旅游景点详情页专属样式：湖湘山水人文风 */
+
+/* ==========================================================================
+   1. 沉浸式头图与标题区
+   ========================================================================== */
+.detail-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(460px, 64vh, 620px);
+  padding-block: clamp(5rem, 10vw, 7.5rem) clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  background-color: var(--color-primary-dark);
+  color: var(--color-inverse);
+}
+
+.detail-hero__backdrop,
+.detail-hero__media,
+.detail-hero__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.detail-hero__backdrop {
+  z-index: 0;
+  background:
+    radial-gradient(circle at 78% 16%, rgba(228, 172, 112, 0.26), rgba(228, 172, 112, 0) 46%),
+    linear-gradient(150deg, #122B27 0%, var(--color-primary-dark) 46%, #2F665C 100%);
+}
+
+.detail-hero[data-category="red"] .detail-hero__backdrop {
+  background:
+    radial-gradient(circle at 78% 16%, rgba(228, 172, 112, 0.28), rgba(228, 172, 112, 0) 46%),
+    linear-gradient(150deg, #2E1210 0%, #6B241B 46%, #B24C32 100%);
+}
+
+.detail-hero[data-category="nature"] .detail-hero__backdrop {
+  background:
+    radial-gradient(circle at 78% 16%, rgba(228, 172, 112, 0.22), rgba(228, 172, 112, 0) 46%),
+    linear-gradient(150deg, #10231F 0%, var(--color-primary-dark) 46%, #3D7A6B 100%);
+}
+
+.detail-hero[data-category="wetland"] .detail-hero__backdrop {
+  background:
+    radial-gradient(circle at 78% 16%, rgba(228, 172, 112, 0.26), rgba(228, 172, 112, 0) 46%),
+    linear-gradient(150deg, #10282E 0%, #244F5A 46%, #4F8C92 100%);
+}
+
+.detail-hero[data-category="heritage"] .detail-hero__backdrop {
+  background:
+    radial-gradient(circle at 78% 16%, rgba(255, 244, 224, 0.26), rgba(255, 244, 224, 0) 46%),
+    linear-gradient(150deg, #2C1D10 0%, #7A4A1B 46%, #C98A45 100%);
+}
+
+.detail-hero__landscape {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-hero__media {
+  z-index: 1;
+}
+
+.detail-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.detail-hero__image.is-missing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.detail-hero__scrim {
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(14, 30, 27, 0.82) 0%, rgba(14, 30, 27, 0.5) 48%, rgba(14, 30, 27, 0.2) 78%, rgba(14, 30, 27, 0.34) 100%),
+    linear-gradient(180deg, rgba(14, 30, 27, 0.46) 0%, rgba(14, 30, 27, 0.06) 34%, rgba(14, 30, 27, 0.56) 100%);
+  pointer-events: none;
+}
+
+.detail-hero__inner {
+  position: relative;
+  z-index: 3;
+}
+
+.detail-hero__breadcrumb {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.detail-hero__content {
+  max-width: 760px;
+}
+
+.detail-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.detail-hero__badge {
+  border-color: rgba(255, 253, 249, 0.4);
+  background-color: rgba(255, 253, 249, 0.95);
+  box-shadow: var(--shadow-xs);
+}
+
+.detail-hero__honor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(228, 172, 112, 0.55);
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 28, 25, 0.36);
+  color: var(--color-gold-on-dark);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.detail-hero__honor::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.detail-hero__title {
+  color: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(10, 22, 20, 0.35);
+}
+
+.detail-hero__subtitle {
+  margin-top: 1rem;
+  color: rgba(247, 244, 238, 0.88);
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 0.94rem + 0.42vw, 1.28rem);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+
+.detail-hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(247, 244, 238, 0.28);
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 28, 25, 0.34);
+  color: rgba(247, 244, 238, 0.92);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.detail-hero__location .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--color-gold-on-dark);
+}
+
+/* ==========================================================================
+   2. 双栏主内容与深度阅读区块
+   ========================================================================== */
+.detail-main {
+  background:
+    radial-gradient(ellipse at 88% 6%, rgba(201, 122, 43, 0.07), rgba(201, 122, 43, 0) 46%),
+    var(--color-bg-paper);
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 350px);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  min-width: 0;
+}
+
+.detail-block {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.detail-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(1.5rem, 3vw, 2.5rem);
+  width: 46px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background-color: var(--color-accent-gold);
+  opacity: 0.85;
+}
+
+.detail-block__head {
+  margin-bottom: 1.35rem;
+}
+
+.detail-block__title {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+/* 景点概览：杂志阅读排版 */
+.detail-prose {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.detail-prose p {
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.95;
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+
+.detail-prose p:first-child {
+  font-size: 1.05rem;
+}
+
+.detail-prose p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.14em 0 0;
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: 3.1em;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+/* 游玩亮点：编号卡片 */
+.detail-highlights {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.detail-highlight {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-paper);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.detail-highlight:hover {
+  border-color: var(--color-gold-line);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.detail-highlight__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-gold-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold-soft);
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.detail-highlight__text {
+  color: var(--color-ink);
+  font-size: 0.96rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.detail-highlight:nth-child(2) {
+  --reveal-delay: 70ms;
+}
+
+.detail-highlight:nth-child(3) {
+  --reveal-delay: 140ms;
+}
+
+.detail-highlight:nth-child(4) {
+  --reveal-delay: 210ms;
+}
+
+.detail-highlight:nth-child(5) {
+  --reveal-delay: 280ms;
+}
+
+/* 交通出行指引 */
+.detail-transport {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.detail-transport__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.25rem 1.2rem;
+  border: 1px solid var(--color-primary-line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(43, 91, 83, 0.08), rgba(43, 91, 83, 0) 55%),
+    var(--color-bg-paper);
+}
+
+.detail-transport__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: 0 6px 14px rgba(43, 91, 83, 0.22);
+}
+
+.detail-transport__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.detail-transport__title {
+  margin-bottom: 0.4rem;
+  color: var(--color-primary-dark);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.detail-transport__text {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+/* 周边必尝衡东土菜 */
+.detail-cuisine {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.detail-cuisine__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-gold-line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(255, 253, 249, 0.96), rgba(239, 234, 224, 0.6));
+  box-shadow: var(--shadow-xs);
+}
+
+.detail-cuisine__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-gold-soft);
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.detail-cuisine__name {
+  margin-bottom: 0.3rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.detail-cuisine__note {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.detail-cuisine__item:nth-child(2) {
+  --reveal-delay: 70ms;
+}
+
+.detail-cuisine__item:nth-child(3) {
+  --reveal-delay: 140ms;
+}
+
+.detail-cuisine__item:nth-child(4) {
+  --reveal-delay: 210ms;
+}
+
+/* ==========================================================================
+   3. 吸顶实用信息卡
+   ========================================================================== */
+.detail-sidebar {
+  min-width: 0;
+}
+
+.detail-info-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-info-card__head {
+  padding: 1.35rem 1.5rem 1.2rem;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(228, 172, 112, 0.24), rgba(228, 172, 112, 0) 50%),
+    linear-gradient(155deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: var(--color-surface);
+}
+
+.detail-info-card__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-gold-on-dark);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+}
+
+.detail-info-card__kicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.detail-info-card__title {
+  color: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.detail-info-card__list {
+  padding: 0.25rem 1.5rem;
+}
+
+.detail-info-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.15rem 0.85rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.detail-info-item:last-child {
+  border-bottom: 0;
+}
+
+.detail-info-item__icon {
+  display: inline-flex;
+  grid-row: 1 / span 2;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.detail-info-item__icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.detail-info-item__label {
+  color: var(--color-ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+}
+
+.detail-info-item__value {
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  line-height: 1.72;
+  overflow-wrap: break-word;
+}
+
+.detail-info-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.1rem 1.5rem 1.35rem;
+  border-top: 1px solid var(--color-border-soft);
+  background-color: var(--color-bg-paper);
+}
+
+.detail-info-card__btn {
+  width: 100%;
+}
+
+.detail-info-card__note {
+  margin-top: 0.2rem;
+  color: var(--color-ink-muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (min-width: 1025px) {
+  .detail-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+}
+
+/* ==========================================================================
+   4. 延伸探索关联推荐与卡片兜底
+   ========================================================================== */
+.detail-related {
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.detail-related__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 1.85rem);
+}
+
+.detail-related__grid .spot-card:nth-child(2) {
+  --reveal-delay: 90ms;
+}
+
+.detail-related__grid .spot-card:nth-child(3) {
+  --reveal-delay: 170ms;
+}
+
+.detail-related__grid .spot-card__image.is-missing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.detail-related__grid .spot-card[data-category="red"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.22), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #7E2A1F 0%, var(--color-accent-seal) 48%, #D98A63 100%);
+}
+
+.detail-related__grid .spot-card[data-category="nature"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.2), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, var(--color-primary-dark) 0%, var(--color-primary) 52%, #6E9A84 100%);
+}
+
+.detail-related__grid .spot-card[data-category="wetland"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.22), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #244F5A 0%, var(--color-badge-wetland-text) 52%, #8FB6B4 100%);
+}
+
+.detail-related__grid .spot-card[data-category="heritage"] .spot-card__media {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.24), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #8A5118 0%, var(--color-accent-gold) 55%, #E4AC70 100%);
+}
+
+/* ==========================================================================
+   5. 无效 ID 与缺失参数回退态
+   ========================================================================== */
+.detail-fallback {
+  padding-block: clamp(2.25rem, 5vw, 3.5rem) var(--section-space);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(43, 91, 83, 0.08), rgba(43, 91, 83, 0) 46%),
+    radial-gradient(ellipse at 88% 10%, rgba(201, 122, 43, 0.08), rgba(201, 122, 43, 0) 44%),
+    var(--color-bg-paper);
+}
+
+.detail-fallback__breadcrumb {
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.detail-fallback__card {
+  border-style: dashed;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-fallback__related {
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.detail-fallback__related .section-header {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+/* ==========================================================================
+   6. 响应式适配
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .detail-sidebar {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .detail-hero {
+    min-height: 0;
+    padding-block: clamp(3.25rem, 12vw, 4.5rem) clamp(2.25rem, 9vw, 3rem);
+  }
+
+  .detail-hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(14, 30, 27, 0.66) 0%, rgba(14, 30, 27, 0.48) 48%, rgba(14, 30, 27, 0.76) 100%);
+  }
+
+  .detail-hero__title {
+    font-size: clamp(1.9rem, 1.3rem + 4.4vw, 2.6rem);
+  }
+
+  .detail-hero__subtitle {
+    margin-top: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .detail-hero__location {
+    margin-top: 1.1rem;
+  }
+
+  .detail-block {
+    padding: 1.35rem 1.15rem 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .detail-block::before {
+    left: 1.15rem;
+  }
+
+  .detail-transport {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-related__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-info-card__head {
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+
+  .detail-info-card__list {
+    padding: 0.25rem 1.25rem;
+  }
+
+  .detail-info-card__actions {
+    padding: 1.05rem 1.25rem 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .detail-highlight,
+  .detail-cuisine__item {
+    gap: 0.75rem;
+    padding: 0.95rem 1rem;
+  }
+
+  .detail-hero__tags {
+    gap: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   7. 减少动态效果偏好
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .detail-highlight:hover {
+    transform: none;
+  }
+}

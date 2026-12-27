@@ -1,0 +1,603 @@
+/* 衡东旅游精选景点列表页专属样式：湖湘山水人文风 */
+
+/* ==========================================================================
+   1. 人文页头横幅
+   ========================================================================== */
+.attractions-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3rem, 6vw, 4.75rem);
+  overflow: hidden;
+  background-color: var(--color-primary-dark);
+  color: var(--color-inverse);
+}
+
+.attractions-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(140deg, #132D28 0%, var(--color-primary-dark) 46%, #2F665C 100%);
+}
+
+.attractions-hero__landscape {
+  width: 100%;
+  height: 100%;
+}
+
+.attractions-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(14, 30, 27, 0.88) 0%, rgba(14, 30, 27, 0.66) 48%, rgba(14, 30, 27, 0.28) 100%),
+    linear-gradient(180deg, rgba(14, 30, 27, 0.18) 0%, rgba(14, 30, 27, 0) 40%, rgba(14, 30, 27, 0.34) 100%);
+  pointer-events: none;
+}
+
+.attractions-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.attractions-hero__content {
+  min-width: 0;
+}
+
+.attractions-hero__breadcrumb {
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.attractions-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--color-gold-on-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+}
+
+.attractions-hero__kicker::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  flex: 0 0 auto;
+  background-color: currentColor;
+}
+
+.attractions-hero__title {
+  color: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 1.8rem + 2.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 24px rgba(10, 22, 20, 0.35);
+}
+
+.attractions-hero__subtitle {
+  max-width: 34em;
+  margin-top: 1.15rem;
+  color: rgba(247, 244, 238, 0.84);
+  font-size: clamp(0.98rem, 0.93rem + 0.25vw, 1.08rem);
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.attractions-hero__landmarks {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid rgba(247, 244, 238, 0.2);
+  border-radius: var(--radius-lg);
+  background-color: rgba(255, 253, 249, 0.96);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.attractions-hero__landmarks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.attractions-hero__landmarks-title {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.attractions-hero__landmarks-note {
+  flex: 0 0 auto;
+  color: var(--color-ink-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.attractions-hero__landmark-list {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.attractions-landmark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.4rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.attractions-landmark:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.attractions-landmark__num {
+  flex: 0 0 auto;
+  width: 1.55rem;
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.attractions-landmark__name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   2. 筛选与搜索工具栏
+   ========================================================================== */
+.attractions-browse {
+  padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(201, 122, 43, 0.08), rgba(201, 122, 43, 0) 52%),
+    linear-gradient(180deg, var(--color-bg-paper) 0%, #F4EFE4 100%);
+}
+
+.attractions-toolbar {
+  padding: clamp(1.35rem, 3vw, 2.1rem);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.attractions-toolbar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.attractions-toolbar__head .section-kicker {
+  margin-bottom: 0.6rem;
+}
+
+.attractions-toolbar__head .section-title {
+  font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem);
+}
+
+.attractions-toolbar__hint {
+  max-width: 36ch;
+  margin-bottom: 0.2rem;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.attractions-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.attractions-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.attractions-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.attractions-filter:hover {
+  border-color: var(--color-primary-line);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.attractions-filter[aria-pressed="true"],
+.attractions-filter.is-active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: 0 8px 18px rgba(43, 91, 83, 0.2);
+}
+
+.attractions-filter:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 2px;
+}
+
+.attractions-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+  max-width: 360px;
+  min-width: 0;
+}
+
+.attractions-search__icon {
+  position: absolute;
+  left: 0.95rem;
+  display: inline-flex;
+  color: var(--color-ink-muted);
+  pointer-events: none;
+  transition: color var(--transition-base);
+}
+
+.attractions-search__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 2.75rem 0.55rem 2.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-paper);
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--transition-base), background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.attractions-search__input::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 0.82;
+}
+
+.attractions-search__input:hover {
+  border-color: var(--color-primary-line);
+}
+
+.attractions-search__input:focus,
+.attractions-search__input:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-focus);
+}
+
+.attractions-search__input::-webkit-search-cancel-button,
+.attractions-search__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.attractions-search:focus-within .attractions-search__icon {
+  color: var(--color-primary);
+}
+
+.attractions-search__clear {
+  position: absolute;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--color-ink-muted);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.attractions-search__clear:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.attractions-search__clear[hidden] {
+  display: none;
+}
+
+.attractions-search__clear .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.attractions-category-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-soft);
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.attractions-category-note::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  margin-top: 0.62rem;
+  border-radius: 50%;
+  background-color: var(--color-accent-gold);
+}
+
+/* ==========================================================================
+   3. 结果计数、景点网格与空状态
+   ========================================================================== */
+.attractions-results {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.attractions-results__count {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.6em;
+  margin-bottom: 1.1rem;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.attractions-results__count::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  flex: 0 0 auto;
+  background-color: var(--color-accent-gold);
+}
+
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.attractions-grid[hidden] {
+  display: none;
+}
+
+.attractions-grid .spot-card:nth-child(2) {
+  --reveal-delay: 70ms;
+}
+
+.attractions-grid .spot-card:nth-child(3) {
+  --reveal-delay: 140ms;
+}
+
+.attractions-grid .spot-card:nth-child(4) {
+  --reveal-delay: 70ms;
+}
+
+.attractions-grid .spot-card:nth-child(5) {
+  --reveal-delay: 140ms;
+}
+
+.attractions-grid .spot-card:nth-child(6) {
+  --reveal-delay: 210ms;
+}
+
+/* 无图兜底：按主题区分湖湘渐变背景，图片加载失败时隐藏破图 */
+.spot-card__image.is-missing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.spot-card[data-category="red"] .spot-card__media {
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 253, 249, 0.06) 0, rgba(255, 253, 249, 0.06) 1px, rgba(255, 253, 249, 0) 1px, rgba(255, 253, 249, 0) 16px),
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.22), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #7E2A1F 0%, var(--color-accent-seal) 48%, #D98A63 100%);
+}
+
+.spot-card[data-category="nature"] .spot-card__media {
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 253, 249, 0.05) 0, rgba(255, 253, 249, 0.05) 1px, rgba(255, 253, 249, 0) 1px, rgba(255, 253, 249, 0) 16px),
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.2), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, var(--color-primary-dark) 0%, var(--color-primary) 52%, #6E9A84 100%);
+}
+
+.spot-card[data-category="wetland"] .spot-card__media {
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 253, 249, 0.06) 0, rgba(255, 253, 249, 0.06) 1px, rgba(255, 253, 249, 0) 1px, rgba(255, 253, 249, 0) 16px),
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.22), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #244F5A 0%, var(--color-badge-wetland-text) 52%, #8FB6B4 100%);
+}
+
+.spot-card[data-category="heritage"] .spot-card__media {
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 253, 249, 0.07) 0, rgba(255, 253, 249, 0.07) 1px, rgba(255, 253, 249, 0) 1px, rgba(255, 253, 249, 0) 16px),
+    radial-gradient(circle at 80% 18%, rgba(255, 253, 249, 0.24), rgba(255, 253, 249, 0) 46%),
+    linear-gradient(150deg, #8A5118 0%, var(--color-accent-gold) 55%, #E4AC70 100%);
+}
+
+.attractions-empty[hidden] {
+  display: none;
+}
+
+.attractions-empty .empty-state {
+  background-color: var(--color-surface);
+}
+
+/* ==========================================================================
+   4. 响应式适配
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .attractions-hero__inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .attractions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attractions-grid .spot-card:nth-child(3) {
+    --reveal-delay: 70ms;
+  }
+
+  .attractions-grid .spot-card:nth-child(4) {
+    --reveal-delay: 140ms;
+  }
+
+  .attractions-grid .spot-card:nth-child(5) {
+    --reveal-delay: 70ms;
+  }
+
+  .attractions-grid .spot-card:nth-child(6) {
+    --reveal-delay: 140ms;
+  }
+
+  .attractions-toolbar__hint {
+    max-width: 46ch;
+  }
+}
+
+@media (max-width: 767px) {
+  .attractions-hero {
+    padding-block: 1.35rem clamp(2.5rem, 9vw, 3.5rem);
+  }
+
+  .attractions-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .attractions-hero__breadcrumb {
+    margin-bottom: 1.35rem;
+  }
+
+  .attractions-hero__title {
+    font-size: clamp(2.1rem, 1.4rem + 4.2vw, 2.8rem);
+  }
+
+  .attractions-hero__subtitle {
+    margin-top: 1rem;
+    line-height: 1.85;
+  }
+
+  .attractions-hero__landmarks {
+    padding: 1.15rem;
+  }
+
+  .attractions-toolbar {
+    padding: 1.2rem 1.1rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .attractions-toolbar__head {
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+  }
+
+  .attractions-toolbar__hint {
+    max-width: none;
+  }
+
+  .attractions-filters__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .attractions-categories {
+    gap: 0.5rem;
+  }
+
+  .attractions-filter {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.86rem;
+  }
+
+  .attractions-search {
+    flex: 0 0 auto;
+    max-width: none;
+    width: 100%;
+  }
+
+  .attractions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .attractions-grid .spot-card:nth-child(n) {
+    --reveal-delay: 0ms;
+  }
+
+  .attractions-results__count {
+    margin-bottom: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .attractions-hero__landmarks-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .attractions-landmark {
+    font-size: 0.88rem;
+  }
+}
+
+/* ==========================================================================
+   5. 减少动态效果偏好
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .attractions-filter:hover,
+  .attractions-landmark:hover,
+  .attractions-search__clear:hover {
+    transform: none;
+  }
+}

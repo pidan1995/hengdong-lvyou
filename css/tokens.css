@@ -1,0 +1,124 @@
+/* 衡东旅游设计令牌：湖湘山水人文风 */
+:root {
+  /* 基础色板 */
+  --color-bg-paper: #F7F4EE;
+  --color-surface: #FFFDF9;
+  --color-surface-muted: #EFEAE0;
+  --color-ink: #1E2623;
+  --color-ink-muted: #56635E;
+  --color-primary: #2B5B53;
+  --color-primary-dark: #1F443E;
+  --color-accent-gold: #C97A2B;
+  --color-accent-seal: #B83B2A;
+
+  /* 衍生色与边框 */
+  --color-primary-soft: rgba(43, 91, 83, 0.08);
+  --color-primary-soft-strong: rgba(43, 91, 83, 0.14);
+  --color-primary-line: rgba(43, 91, 83, 0.24);
+  --color-gold-soft: rgba(201, 122, 43, 0.12);
+  --color-gold-line: rgba(201, 122, 43, 0.3);
+  --color-gold-on-dark: #E4AC70;
+  --color-seal-soft: rgba(184, 59, 42, 0.1);
+  --color-seal-line: rgba(184, 59, 42, 0.28);
+  --color-border: #DDD6C8;
+  --color-border-soft: rgba(30, 38, 35, 0.1);
+  --color-border-strong: rgba(30, 38, 35, 0.2);
+  --color-surface-glass: rgba(255, 253, 249, 0.94);
+  --color-overlay: rgba(16, 28, 25, 0.58);
+  --color-inverse: #F7F4EE;
+  --color-inverse-muted: rgba(247, 244, 238, 0.74);
+  --color-inverse-line: rgba(247, 244, 238, 0.18);
+  --color-white: #FFFFFF;
+
+  /* 主题徽标色 */
+  --color-badge-red-bg: rgba(184, 59, 42, 0.12);
+  --color-badge-red-text: #973122;
+  --color-badge-red-border: rgba(184, 59, 42, 0.3);
+  --color-badge-nature-bg: rgba(43, 91, 83, 0.12);
+  --color-badge-nature-text: #234D46;
+  --color-badge-nature-border: rgba(43, 91, 83, 0.28);
+  --color-badge-wetland-bg: rgba(47, 108, 119, 0.13);
+  --color-badge-wetland-text: #285E68;
+  --color-badge-wetland-border: rgba(47, 108, 119, 0.3);
+  --color-badge-heritage-bg: rgba(201, 122, 43, 0.14);
+  --color-badge-heritage-text: #8A5118;
+  --color-badge-heritage-border: rgba(201, 122, 43, 0.34);
+
+  /* 离线中文字体栈 */
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", "Times New Roman", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
+
+  /* 流式字号阶梯 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-2xl: clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.65rem + 2.7vw, 3.5rem);
+  --text-4xl: clamp(2.6rem, 1.8rem + 3.6vw, 4.25rem);
+  --leading-tight: 1.22;
+  --leading-snug: 1.4;
+  --leading-base: 1.75;
+  --leading-relaxed: 1.9;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.16em;
+
+  /* 间距阶梯 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* 版心与节奏 */
+  --container-width: 1200px;
+  --container-padding: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(3.5rem, 7vw, 6rem);
+  --header-height: 72px;
+
+  /* 圆角 */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+  --radius-seal: 7px;
+
+  /* 阴影 */
+  --shadow-xs: 0 1px 2px rgba(30, 38, 35, 0.05);
+  --shadow-sm: 0 6px 18px rgba(30, 38, 35, 0.07);
+  --shadow-md: 0 14px 34px rgba(30, 38, 35, 0.11);
+  --shadow-lg: 0 24px 60px rgba(30, 38, 35, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(201, 122, 43, 0.32);
+
+  /* 缓动与动效 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 600ms;
+  --transition-base: var(--duration-base) var(--ease-out);
+
+  /* 层级 */
+  --z-header: 100;
+  --z-drawer-backdrop: 110;
+  --z-drawer: 120;
+  --z-skip-link: 300;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+  }
+}
